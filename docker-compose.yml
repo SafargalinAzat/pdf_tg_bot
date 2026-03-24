@@ -1,0 +1,37 @@
+version: '3.8'
+
+networks:
+  pdf-bot:
+    driver: bridge
+    name: pdf-bot
+
+services:
+  pdf-bot:
+    build: .
+    container_name: pdf-telegram-bot
+    restart: unless-stopped
+    env_file: ./.env.production
+    depends_on:
+      postgres:
+        condition: service_healthy 
+    networks:
+      - pdf-bot
+    healthcheck:
+      test: ["CMD", "python", "-c", "import telegram; print('Bot is healthy')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+  postgres:
+    image: postgres:15
+    networks:
+      - pdf-bot
+    volumes:
+      - ./db/data:/var/lib/postgresql/data
+    env_file: ./.env.production
+    ports:
+      - "4532:5432"
+    healthcheck:
+      test: ['CMD-SHELL', 'psql -d pdf-bot -U postgres -c "select 1"']
+      interval: 5s
+      retries: 10

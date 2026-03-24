@@ -1,0 +1,48 @@
+# Игнорируем файлы при сборке Docker образа
+
+# Виртуальное окружение
+venv/
+.venv/
+env/
+
+# Временные файлы
+temp_files/
+*.tmp
+*.temp
+
+# Логи
+*.log
+
+# IDE файлы
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS файлы
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Python кэш
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# Переменные окружения (будут переданы через docker run)
+.env
+.env.local
+
+# Документация
+README.md
+*.md
+
+# Скрипты разработки
+activate.sh
+run.sh
